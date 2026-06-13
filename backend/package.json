@@ -1,0 +1,24 @@
+{
+  "name": "backend",
+  "version": "1.0.50",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "bun run --watch src/index.ts"
+  },
+  "dependencies": {
+    "@elysiajs/cors": "^1.4.2",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "elysia": "latest",
+    "pg": "^8.21.0",
+    "prismabox": "^1.1.26"
+  },
+  "devDependencies": {
+    "bun-types": "^1.3.14",
+    "prisma": "^7.8.0"
+  },
+  "module": "src/index.js",
+  "prisma": {
+    "seed": "bun prisma/seed.ts"
+  }
+}

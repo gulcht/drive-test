@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+generator prismabox {
+  provider                    = "prismabox"
+  typeboxImportDependencyName = "elysia"
+  typeboxImportVariableName   = "t"
+  inputModel                  = true
+  output                      = "../src/generated/prismabox"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ExamStatus {
+  NOT_STARTED
+  DONE
+}
+
+enum ExamResult {
+  PASS
+  FAIL
+}
+
+model Applicant {
+  id            String         @id @default(uuid())
+  firstName     String         @map("first_name")
+  lastName      String         @map("last_name")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  
+  physicalTest  PhysicalTest?
+  theoryTest    TheoryTest?
+  practicalTest PracticalTest?
+
+  @@map("applicants")
+}
+
+model PhysicalTest {
+  applicantId     String     @id @map("applicant_id")
+  status          ExamStatus @default(NOT_STARTED)
+  result          ExamResult?
+  colorBlindness  Boolean    @default(false) @map("color_blindness")
+  longSightedness Boolean    @default(false) @map("long_sightedness")
+  astigmatism     Boolean    @default(false) @map("astigmatism")
+  response        Boolean    @default(false)
+  
+  applicant       Applicant  @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+
+  @@map("physical_tests")
+}
+
+model TheoryTest {
+  applicantId  String     @id @map("applicant_id")
+  status       ExamStatus @default(NOT_STARTED)
+  result       ExamResult?
+  trafficSigns Int        @default(0) @map("traffic_signs")
+  roadLines    Int        @default(0) @map("road_lines")
+  givingWay    Int        @default(0) @map("giving_way")
+
+  applicant    Applicant  @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+
+  @@map("theory_tests")
+}
+
+model PracticalTest {
+  applicantId String     @id @map("applicant_id")
+  status      ExamStatus @default(NOT_STARTED)
+  result      ExamResult?
+
+  applicant   Applicant  @relation(fields: [applicantId], references: [id], onDelete: Cascade)
+
+  @@map("practical_tests")
+}
